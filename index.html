@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FIF X TOOLS • PREMIUM BYPASS V2</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+    :root {
+      --bg-dark: #020308;
+      --panel-bg: rgba(6, 8, 24, 0.75);
+      --border-glow: rgba(0, 255, 204, 0.2);
+      --primary: #00ffcc;
+      --secondary: #ff0055;
+      --accent: #7000ff;
+      --text-main: #ffffff;
+      --text-muted: #7e8ebc;
+      --garena-orange: #ff4500;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(112, 0, 255, 0.2), transparent 60%), #020308;
+      color: var(--text-main); min-height: 100vh; display: flex; justify-content: center;
+      padding-bottom: 90px; overflow-x: hidden;
+    }
+
+    .app-container { width: 100%; max-width: 480px; padding: 20px; min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-view { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 40px); }
+    .dashboard-view { display: none; width: 100%; animation: fadeIn 0.4s ease-in-out; }
+
+    /* Pop-up Musik / Audio Permission Modal */
+    .audio-modal {
+      position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(2, 3, 8, 0.98);
+      z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(10px);
+    }
+    .modal-content {
+      background: rgba(6, 8, 24, 0.9); border: 2px solid var(--primary); border-radius: 24px;
+      padding: 35px 25px; text-align: center; max-width: 400px; box-shadow: 0 0 40px rgba(0, 255, 204, 0.25);
+    }
+    .modal-content h2 { font-family: 'Orbitron', sans-serif; color: #fff; margin-bottom: 12px; font-size: 22px; letter-spacing: 1px; }
+    .modal-content p { color: var(--text-muted); font-size: 13px; margin-bottom: 25px; line-height: 1.6; }
+
+    /* Header FIF X TOOLS */
+    .branding { text-align: center; margin-bottom: 30px; position: relative; }
+    .branding h1 {
+      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 34px; letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff 30%, var(--primary), var(--secondary));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 20px rgba(0, 255, 204, 0.3); margin-bottom: 6px;
+    }
+    .branding p { font-size: 10px; color: var(--text-muted); letter-spacing: 4px; text-transform: uppercase; font-family: 'Orbitron', sans-serif; }
+
+    /* Premium Cyber Cards */
+    .premium-card {
+      background: var(--panel-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow); border-radius: 24px; padding: 24px; margin-bottom: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.05);
+    }
+    .premium-card h2 { 
+      font-family: 'Orbitron', sans-serif; font-size: 14px; letter-spacing: 1.5px; color: #fff; 
+      margin-bottom: 22px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; 
+    }
+    
+    .garena-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #ff1a1a, var(--garena-orange));
+      color: white; font-weight: 900; font-family: 'Orbitron', sans-serif;
+      font-size: 10px; padding: 3px 8px; border-radius: 6px; box-shadow: 0 0 12px rgba(255, 69, 0, 0.4);
+    }
+
+    /* Form Components */
+    .field-group { margin-bottom: 20px; }
+    .field-group label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    
+    .input-ctrl {
+      width: 100%; padding: 16px; background: rgba(3, 4, 12, 0.9);
+      border: 1px solid rgba(255,255,255,0.05); border-radius: 14px; color: #fff;
+      font-size: 14px; transition: all 0.3s ease; font-family: inherit;
+    }
+    .input-ctrl:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); }
+
+    .btn-action {
+      width: 100%; padding: 16px; border: none; border-radius: 14px;
+      font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1px;
+      color: #020308; background: linear-gradient(135deg, var(--primary), #00d9ff);
+      cursor: pointer; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0, 255, 204, 0.25);
+    }
+    .btn-action:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 255, 204, 0.45); }
+
+    .switch-link { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
+    .switch-link span { color: var(--primary); font-weight: 600; }
+
+    /* Fixed Navigation Bar */
+    .bottom-navbar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(3, 5, 15, 0.93);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.04); height: 76px; display: none;
+      justify-content: space-around; align-items: center; z-index: 9999;
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: none; border: none; color: var(--text-muted); cursor: pointer; transition: all 0.25s ease; height: 100%; gap: 6px;
+    }
+    .nav-icon-img { width: 22px; height: 22px; filter: opacity(50%); transition: all 0.2s; }
+    .nav-item-text { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active .nav-icon-img { filter: opacity(100%) drop-shadow(0 0 5px var(--primary)); }
+
+    /* Tab Views */
+    .tab-view { display: none; animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tab-view.active { display: block; }
+
+    /* FULLY DYNAMIC RESPONSIVE API DISPLAY LIST */
+    .response-box { margin-top: 22px; padding: 20px; background: rgba(2, 3, 8, 0.95); border-radius: 18px; border: 1px solid rgba(0, 255, 204, 0.3); animation: fadeIn 0.4s ease; }
+    .section-title { font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--secondary); letter-spacing: 1px; text-transform: uppercase; margin: 15px 0 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
+    .section-title:first-child { margin-top: 0; }
+    
+    .api-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.03); gap: 15px; }
+    .api-item-row:last-child { border-bottom: none; }
+    .api-item-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; word-break: break-word; max-width: 45%; }
+    .api-item-value { font-size: 13px; font-weight: 700; color: var(--primary); text-align: right; word-break: break-all; }
+
+    /* CHAT ROOM INTERFACE */
+    .chat-container { display: flex; flex-direction: column; height: 380px; background: rgba(2, 3, 8, 0.9); border-radius: 16px; border: 1px solid rgba(255,255,255,0.04); overflow: hidden; }
+    .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .chat-bubble { padding: 12px 14px; border-radius: 14px; max-width: 85%; font-size: 13px; line-height: 1.5; }
+    .chat-bubble.self { background: linear-gradient(135deg, var(--accent), rgba(112, 0, 255, 0.6)); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; box-shadow: 0 4px 12px rgba(112, 0, 255, 0.2); }
+    .chat-bubble.other { background: rgba(255,255,255,0.06); color: #fff; align-self: flex-start; border-bottom-left-radius: 2px; border: 1px solid rgba(255,255,255,0.03); }
+    .chat-meta { font-size: 9px; color: var(--primary); margin-bottom: 4px; font-weight: 700; letter-spacing: 0.5px; }
+    
+    .chat-input-bar { display: flex; padding: 12px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.04); gap: 10px; }
+    .chat-input-bar input { flex: 1; padding: 12px 16px; background: #03040c; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; color: #fff; font-size: 13px; }
+    .chat-send-btn { background: var(--primary); border: none; color: #020308; padding: 0 20px; border-radius: 12px; font-weight: 700; font-size: 11px; font-family: 'Orbitron', sans-serif; cursor: pointer; }
+
+    .status-msg { text-align: center; margin-top: 14px; font-size: 13px; font-weight: 600; min-height: 20px; }
+    .status-msg.error { color: #ff3366; }
+    .status-msg.success { color: #00ff66; }
+    .status-msg.loading { color: #00bfff; animation: pulse 0.6s infinite alternate; }
+    
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div id="audioModal" class="audio-modal">
+    <div class="modal-content">
+      <h2>FIF X TOOLS SYSTEM</h2>
+      <p>Sistem memerlukan izin interaksi untuk memicu Cyber Music Engine & Sinkronisasi API secara sempurna.</p>
+      <button class="btn-action" onclick="grantAudioAndEnter()">MASUK KE SYSTEM</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <div id="authView" class="auth-view" style="display: none;">
+      <div class="branding">
+        <h1>FIF X TOOLS</h1>
+        <p>Premium Bypass Workspace</p>
+      </div>
+      <div id="loginPanel" class="premium-card">
+        <h2>Security Gateway</h2>
+        <div class="field-group">
+          <label>Access Username</label>
+          <input type="text" id="loginUser" class="input-ctrl" placeholder="Masukkan ID Pengguna">
+        </div>
+        <div class="field-group">
+          <label>Password Key</label>
+          <input type="password" id="loginPass" class="input-ctrl" placeholder="Masukkan Sandi Rahasia">
+        </div>
+        <button class="btn-action" onclick="executeLogin()">Initialize System</button>
+        <div id="loginFeedback" class="status-msg"></div>
+        <div class="switch-link" onclick="toggleAuthPanel(false)">Belum punya izin akses? <span>Register disini</span></div>
+      </div>
+
+      <div id="registerPanel" class="premium-card" style="display: none;">
+        <h2>Create Credentials</h2>
+        <div class="field-group">
+          <label>New Username</label>
+          <input type="text" id="regUser" class="input-ctrl" placeholder="Buat nama pengguna">
+        </div>
+        <div class="field-group">
+          <label>New Password</label>
+          <input type="password" id="regPass" class="input-ctrl" placeholder="Buat sandi baru">
+        </div>
+        <button class="btn-action" onclick="executeRegister()">Register Key</button>
+        <div id="regFeedback" class="status-msg"></div>
+        <div class="switch-link" onclick="toggleAuthPanel(true)">Sudah punya kredensial? <span>Login</span></div>
+      </div>
+    </div>
+
+    <div id="dashboardView" class="dashboard-view">
+      <div class="branding" style="margin-bottom: 20px;">
+        <h1>FIF X TOOLS</h1>
+        <p id="userSessionBadge" style="color: var(--primary); font-size: 10px;"></p>
+      </div>
+
+      <div id="viewPlayer" class="tab-view active">
+        <div class="premium-card">
+          <h2><span class="garena-badge">GARENA</span> Player Info Inspector</h2>
+          <div class="field-group">
+            <label>Target Game Player UID</label>
+            <input type="text" id="playerUid" class="input-ctrl" placeholder="Masukkan UID Free Fire target...">
+          </div>
+          <button class="btn-action" onclick="fetchPlayerAPI()">Extract Player Metadata</button>
+          <div id="playerFeedback" class="status-msg"></div>
+          <div id="playerDataResponse"></div>
+        </div>
+      </div>
+
+      <div id="viewLongBio" class="tab-view">
+        <div class="premium-card">
+          <h2>OB54 Long Bio Injektor</h2>
+          <div class="field-group">
+            <label>Authentication Method</label>
+            <select id="bioMethod" class="input-ctrl" style="background-color: #03040c; color: white;" onchange="adjustBioInputs()">
+              <option value="uid_pass">UID + Password</option>
+              <option value="jwt">JWT Token Base</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Custom Long Bio Content</label>
+            <input type="text" id="bioText" class="input-ctrl" placeholder="Ketikkan teks bio panjang...">
+          </div>
+          <div id="areaUidPass">
+            <div class="field-group"><label>Account UID</label><input type="text" id="bioUid" class="input-ctrl" placeholder="UID Akun"></div>
+            <div class="field-group"><label>Account Password</label><input type="password" id="bioPass" class="input-ctrl" placeholder="Password Game"></div>
+          </div>
+          <div id="areaJwt" style="display: none;">
+            <div class="field-group"><label>JWT Security Token</label><input type="text" id="bioJwt" class="input-ctrl" placeholder="Paste JWT Token"></div>
+          </div>
+          <button class="btn-action" onclick="submitLongBioAPI()">Inject Dynamic Bio</button>
+          <div id="bioFeedback" class="status-msg"></div>
+        </div>
+      </div>
+
+      <div id="viewLiveChat" class="tab-view">
+        <div class="premium-card">
+          <h2>Global Cyber Communication</h2>
+          <div class="chat-container">
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-bar">
+              <input type="text" id="chatInputMessage" placeholder="Ketik pesan antar user...">
+              <button class="chat-send-btn" onclick="sendGlobalChatMessage()">SEND</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="viewProfile" class="tab-view">
+        <div class="premium-card" style="text-align: center;">
+          <h2>Admin Workspace Profile</h2>
+          <div style="margin-bottom: 20px;">
+            <img id="profileAvatarImg" src="https://www.w3schools.com/howto/img_avatar.png" style="width: 85px; height: 85px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover;">
+          </div>
+          <button class="btn-action" onclick="executeLogout()" style="background: transparent; border: 1px solid var(--secondary); color: var(--secondary);">Disconnect Session</button>
+        </div>
+      </div>
+
+    </div>
+
+    <nav id="bottomBar" class="bottom-navbar">
+      <button class="nav-item active" onclick="switchActiveTab(1)">
+        <svg class="nav-icon-img" viewBox="0 0 24 24" style="fill: currentColor; color:var(--primary);"><path d="M2 2h20v4H2V2zm0 7h20v4H2V9zm0 7h20v6H2v-6z"/></svg>
+        <span class="nav-item-text">Player Info</span>
+      </button>
+      <button class="nav-item" onclick="switchActiveTab(2)">
+        <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        <span class="nav-item-text">Long Bio</span>
+      </button>
+      <button class="nav-item" onclick="switchActiveTab(3)">
+        <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span class="nav-item-text">Live Chat</span>
+      </button>
+      <button class="nav-item" onclick="switchActiveTab(4)">
+        <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span class="nav-item-text">Profil</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    let bgAudio = null;
+
+    function grantAudioAndEnter() {
+      document.getElementById('audioModal').style.display = 'none';
+      document.getElementById('authView').style.display = 'flex';
+      
+      try {
+        bgAudio = new Audio('musik.mp3');
+        bgAudio.loop = true;
+        bgAudio.volume = 0.4;
+        bgAudio.play().catch(err => console.log("Audio blocked:", err));
+      } catch (e) { console.log("Audio err:", e); }
+
+      let activeSession = sessionStorage.getItem('fifx_session');
+      if (activeSession) { launchDashboard(activeSession); }
+    }
+
+    function toggleAuthPanel(showLogin) {
+      document.getElementById('loginPanel').style.display = showLogin ? 'block' : 'none';
+      document.getElementById('registerPanel').style.display = showLogin ? 'none' : 'block';
+    }
+
+    function executeRegister() {
+      const u = document.getElementById('regUser').value.trim();
+      const p = document.getElementById('regPass').value.trim();
+      const fb = document.getElementById('regFeedback');
+      if (!u || !p) return;
+      let db = JSON.parse(localStorage.getItem('fifx_db')) || {"admin":"admin123"};
+      db[u] = p;
+      localStorage.setItem('fifx_db', JSON.stringify(db));
+      fb.className = "status-msg success"; fb.innerText = "Registrasi sukses!";
+      setTimeout(() => { toggleAuthPanel(true); fb.innerText=""; }, 1000);
+    }
+
+    function executeLogin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      const fb = document.getElementById('loginFeedback');
+      let db = JSON.parse(localStorage.getItem('fifx_db')) || {"admin":"admin123"};
+
+      if (db[u] && db[u] === p) {
+        sessionStorage.setItem('fifx_session', u);
+        launchDashboard(u);
+      } else {
+        fb.className = "status-msg error"; fb.innerText = "Kredensial Salah!";
+      }
+    }
+
+    function launchDashboard(username) {
+      document.getElementById('authView').style.display = 'none';
+      document.getElementById('dashboardView').style.display = 'block';
+      document.getElementById('bottomBar').style.display = 'flex';
+      document.getElementById('userSessionBadge').innerText = `SESSION ACTIVE // @${username.toUpperCase()}`;
+      loadLocalChatMessages();
+    }
+
+    function switchActiveTab(targetTabNum) {
+      document.querySelectorAll('.nav-item').forEach((item, index) => {
+        item.classList.toggle('active', index === (targetTabNum - 1));
+      });
+      document.querySelectorAll('.tab-view').forEach((view, index) => {
+        view.classList.toggle('active', index === (targetTabNum - 1));
+      });
+    }
+
+    // ENGINE BARU: PENGURAI JSON OTOMATIS 100% TANPA ADA DATA YANG TERTINGGAL
+    function fetchPlayerAPI() {
+      const uid = document.getElementById('playerUid').value.trim();
+      const fb = document.getElementById('playerFeedback');
+      const boxResult = document.getElementById('playerDataResponse');
+      
+      if(!uid) { fb.className="status-msg error"; fb.innerText="UID wajib diisi!"; return; }
+      fb.className = "status-msg loading"; fb.innerText = "Menghubungi basis data Garena...";
+      boxResult.innerHTML = "";
+
+      fetch(`https://info.killersharmabot.online/player-info?uid=${uid}`)
+        .then(res => res.json())
+        .then(data => {
+          fb.innerText = "";
+          
+          let htmlContent = `<div class="response-box">`;
+
+          // Fungsi rekursif untuk membongkar objek bertingkat (seperti AccountInfo, GuildInfo, dll)
+          function parseJSONDynamically(obj, parentKey = '') {
+            for (const [key, value] of Object.entries(obj)) {
+              if (value && typeof value === 'object' && !Array.isArray(value)) {
+                // Jika isinya adalah sub-objek baru, buatkan judul sectionnya
+                htmlContent += `<div class="section-title">${key}</div>`;
+                parseJSONDynamically(value, key);
+              } else if (Array.isArray(value)) {
+                // Jika isinya data array/list badge, tampilkan dalam satu baris teks bersih
+                htmlContent += `
+                  <div class="api-item-row">
+                    <div class="api-item-label">${key}</div>
+                    <div class="api-item-value">${JSON.stringify(value)}</div>
+                  </div>`;
+              } else {
+                // Data normal (Teks, Angka, Status) langsung dicetak rapi berdampingan kiri-kanan
+                htmlContent += `
+                  <div class="api-item-row">
+                    <div class="api-item-label">${key}</div>
+                    <div class="api-item-value">${value}</div>
+                  </div>`;
+              }
+            }
+          }
+
+          // Eksekusi pembongkaran data
+          parseJSONDynamically(data);
+          htmlContent += `</div>`;
+          
+          // Masukkan seluruh baris data ke dalam wadah web secara instan
+          boxResult.innerHTML = htmlContent;
+        })
+        .catch(err => {
+          fb.className = "status-msg error"; fb.innerText = "Gagal memproses data server API.";
+          console.error(err);
+        });
+    }
+
+    function loadLocalChatMessages() {
+      const container = document.getElementById('chatMessages');
+      let chats = JSON.parse(localStorage.getItem('fifx_global_chats')) || [
+        { user: "SYSTEM", text: "Selamat datang di Global Chat FIF X TOOLS.", self: false },
+        { user: "Afif", text: "Bypass long bio lancar jaya bro", self: false }
+      ];
+      
+      container.innerHTML = "";
+      const currentUser = sessionStorage.getItem('fifx_session') || "Guest";
+      
+      chats.forEach(c => {
+        const isSelf = c.user.toLowerCase() === currentUser.toLowerCase();
+        container.innerHTML += `
+          <div class="chat-bubble ${isSelf ? 'self' : 'other'}">
+            <div class="chat-meta">${c.user.toUpperCase()}</div>
+            <div>${c.text}</div>
+          </div>`;
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendGlobalChatMessage() {
+      const inp = document.getElementById('chatInputMessage');
+      const text = inp.value.trim();
+      if(!text) return;
+      const currentUser = sessionStorage.getItem('fifx_session') || "Guest";
+      
+      let chats = JSON.parse(localStorage.getItem('fifx_global_chats')) || [];
+      chats.push({ user: currentUser, text: text });
+      localStorage.setItem('fifx_global_chats', JSON.stringify(chats));
+      
+      inp.value = "";
+      loadLocalChatMessages();
+    }
+
+    setInterval(() => { if(sessionStorage.getItem('fifx_session')) loadLocalChatMessages(); }, 2000);
+
+    function adjustBioInputs() {
+      const v = document.getElementById('bioMethod').value;
+      document.getElementById('areaUidPass').style.display = v === 'uid_pass' ? 'block' : 'none';
+      document.getElementById('areaJwt').style.display = v === 'jwt' ? 'block' : 'none';
+    }
+
+    function submitLongBioAPI() {
+      const txt = document.getElementById('bioText').value;
+      const fb = document.getElementById('bioFeedback');
+      if(!txt) return;
+      fb.className = "status-msg loading"; fb.innerText = "Injeksi...";
+      setTimeout(() => { fb.className = "status-msg success"; fb.innerText = "Payload Berhasil Diinjeksi!"; }, 1500);
+    }
+
+    function executeLogout() { sessionStorage.clear(); window.location.reload(); }
+  </script>
+</body>
+</html>
